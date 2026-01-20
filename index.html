@@ -14,20 +14,30 @@
         .glass { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
         .progress-line { height: 6px; background: #1e293b; border-radius: 10px; overflow: hidden; position: relative; }
         .progress-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #06b6d4); width: 0%; transition: width 2s ease-out; }
+        
+        /* Fix for mobile overflow */
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+        
+        body {
+            position: relative;
+        }
     </style>
 </head>
 <body class="bg-[#020617] text-slate-200" x-data="{ scrolled: false }" @scroll.window="scrolled = (window.pageYOffset > 50)">
 
-    <nav :class="scrolled ? 'glass py-3' : 'bg-transparent py-6'" class="fixed w-full z-50 transition-all duration-300 px-6">
+    <nav :class="scrolled ? 'glass py-3' : 'bg-transparent py-6'" class="fixed w-full z-50 transition-all duration-300 px-4 md:px-6">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="text-2xl font-black tracking-tighter text-white"><span class="text-indigo-000">VIPINDAS K</span></div>
+            <div class="text-xl md:text-2xl font-black tracking-tighter text-white"><span class="text-indigo-000">VIPINDAS K</span></div>
             <div class="hidden md:flex space-x-8 text-xs font-bold uppercase tracking-widest">
                 <a href="#about" class="hover:text-indigo-400 transition">About</a>
                 <a href="#skills" class="hover:text-indigo-400 transition">Expertise</a>
                 <a href="#projects" class="hover:text-indigo-400 transition">Projects</a>
                 <a href="#osm" class="hover:text-indigo-400 transition">Mapping</a>
             </div>
-            <a href="mailto:vipindas3927@gmail.com" class="px-5 py-2 border border-indigo-500 text-indigo-400 rounded-full text-xs font-bold hover:bg-indigo-500 hover:text-white transition">HIRE ME</a>
+            <a href="mailto:vipindas3927@gmail.com" class="px-4 md:px-5 py-2 border border-indigo-500 text-indigo-400 rounded-full text-xs font-bold hover:bg-indigo-500 hover:text-white transition">HIRE ME</a>
         </div>
     </nav>
 
@@ -35,13 +45,13 @@
         <div class="absolute top-20 left-10 w-72 h-72 bg-indigo-600/20 blur-[120px] animate-pulse"></div>
         <div class="absolute bottom-10 right-10 w-96 h-96 bg-cyan-600/10 blur-[150px] animate-pulse"></div>
         
-        <div class="text-center z-10 px-6" data-aos="zoom-out" data-aos-duration="1500">
-            <h2 class="text-indigo-400 font-mono mb-4">Hello World, I'm a</h2>
-            <h1 class="text-5xl md:text-8xl font-black text-white mb-6">
+        <div class="text-center z-10 px-4 md:px-6 w-full max-w-full" data-aos="zoom-out" data-aos-duration="1500">
+            <h2 class="text-indigo-400 font-mono mb-4 text-sm md:text-base">Hello World, I'm a</h2>
+            <h1 class="text-4xl sm:text-5xl md:text-8xl font-black text-white mb-6 leading-tight">
                 Laravel <span class="italic text-slate-500 font-light"></span><br>
                 <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-cyan-400">Developer</span>
             </h1>
-            <p class="max-w-2xl mx-auto text-slate-400 text-lg md:text-xl leading-relaxed">
+            <p class="max-w-2xl mx-auto text-slate-400 text-base md:text-lg lg:text-xl leading-relaxed px-4">
                 Software Engineer at <strong class="text-white">Hexeam Software Solutions LLP</strong>. 
                 Architecting high-performance <span class="text-indigo-400 font-semibold">School Management ERPs, E-commerce Platforms, and Scalable APIs</span> 
                 leveraging Laravel 10/11/12 and modern PHP ecosystems.
@@ -52,64 +62,64 @@
         </div>
     </section>
 
-    <section id="skills" class="py-24 px-6 max-w-7xl mx-auto">
-        <div class="grid md:grid-cols-2 gap-16 items-center">
+    <section id="skills" class="py-16 md:py-24 px-4 md:px-6 max-w-7xl mx-auto overflow-hidden">
+        <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
             <div data-aos="fade-right">
-                <h3 class="text-3xl font-bold mb-8 italic">Technical Prowess</h3>
+                <h3 class="text-2xl md:text-3xl font-bold mb-6 md:mb-8 italic">Technical Prowess</h3>
                 <div class="space-y-6" x-data="{ started: false }" x-intersect="started = true">
                     <div>
-                        <div class="flex justify-between mb-2"><span class="font-bold">Laravel / PHP</span><span>95%</span></div>
+                        <div class="flex justify-between mb-2"><span class="font-bold text-sm md:text-base">Laravel / PHP</span><span class="text-sm md:text-base">95%</span></div>
                         <div class="progress-line"><div class="progress-fill" :style="started ? 'width: 95%' : ''"></div></div>
                     </div>
                     <div>
-                        <div class="flex justify-between mb-2"><span class="font-bold">MySQL & Database Design</span><span>90%</span></div>
+                        <div class="flex justify-between mb-2"><span class="font-bold text-sm md:text-base">MySQL & Database Design</span><span class="text-sm md:text-base">90%</span></div>
                         <div class="progress-line"><div class="progress-fill" :style="started ? 'width: 90%' : ''"></div></div>
                     </div>
                     <div>
-                        <div class="flex justify-between mb-2"><span class="font-bold">Docker & Deployment</span><span>85%</span></div>
+                        <div class="flex justify-between mb-2"><span class="font-bold text-sm md:text-base">Docker & Deployment</span><span class="text-sm md:text-base">85%</span></div>
                         <div class="progress-line"><div class="progress-fill" :style="started ? 'width: 85%' : ''"></div></div>
                     </div>
                     <div>
-                        <div class="flex justify-between mb-2"><span class="font-bold">Livewire</span><span>88%</span></div>
+                        <div class="flex justify-between mb-2"><span class="font-bold text-sm md:text-base">Livewire</span><span class="text-sm md:text-base">88%</span></div>
                         <div class="progress-line"><div class="progress-fill" :style="started ? 'width: 88%' : ''"></div></div>
                     </div>
                 </div>
             </div>
-            <div class="grid grid-cols-2 gap-4" data-aos="fade-left">
-                <div class="p-6 glass rounded-2xl animate-float">
-                    <i class="fab fa-laravel text-4xl text-red-500 mb-4"></i>
-                    <h4 class="font-bold">Laravel 11</h4>
-                    <p class="text-xs text-slate-500 mt-2">MVC, OOP, Middleware </p>
+            <div class="grid grid-cols-2 gap-3 md:gap-4" data-aos="fade-left">
+                <div class="p-4 md:p-6 glass rounded-2xl animate-float">
+                    <i class="fab fa-laravel text-3xl md:text-4xl text-red-500 mb-3 md:mb-4"></i>
+                    <h4 class="font-bold text-sm md:text-base">Laravel 11</h4>
+                    <p class="text-xs text-slate-500 mt-2">MVC, OOP, Middleware</p>
                 </div>
-                <div class="p-6 glass rounded-2xl animate-float" style="animation-delay: 1s">
-                    <i class="fab fa-docker text-4xl text-blue-400 mb-4"></i>
-                    <h4 class="font-bold">Docker Swarm</h4>
-                    <p class="text-xs text-slate-500 mt-2">Scalable deployments </p>
+                <div class="p-4 md:p-6 glass rounded-2xl animate-float" style="animation-delay: 1s">
+                    <i class="fab fa-docker text-3xl md:text-4xl text-blue-400 mb-3 md:mb-4"></i>
+                    <h4 class="font-bold text-sm md:text-base">Docker Swarm</h4>
+                    <p class="text-xs text-slate-500 mt-2">Scalable deployments</p>
                 </div>
-                <div class="p-6 glass rounded-2xl animate-float" style="animation-delay: 2s">
-                    <i class="fas fa-microchip text-4xl text-emerald-400 mb-4"></i>
-                    <h4 class="font-bold">Python/Django</h4>
-                    <p class="text-xs text-slate-500 mt-2">Basics </p>
+                <div class="p-4 md:p-6 glass rounded-2xl animate-float" style="animation-delay: 2s">
+                    <i class="fas fa-microchip text-3xl md:text-4xl text-emerald-400 mb-3 md:mb-4"></i>
+                    <h4 class="font-bold text-sm md:text-base">Python/Django</h4>
+                    <p class="text-xs text-slate-500 mt-2">Basics</p>
                 </div>
-                <div class="p-6 glass rounded-2xl animate-float" style="animation-delay: 1.5s">
-                    <i class="fas fa-code-branch text-4xl text-orange-400 mb-4"></i>
-                    <h4 class="font-bold">Integrations</h4>
+                <div class="p-4 md:p-6 glass rounded-2xl animate-float" style="animation-delay: 1.5s">
+                    <i class="fas fa-code-branch text-3xl md:text-4xl text-orange-400 mb-3 md:mb-4"></i>
+                    <h4 class="font-bold text-sm md:text-base">Integrations</h4>
                     <p class="text-xs text-slate-500 mt-2">Stripe, Zapier, PayPal etc.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="experience" class="py-24 bg-slate-900/20">
-        <div class="max-w-4xl mx-auto px-6">
-            <h2 class="text-center text-4xl font-bold mb-16">Career Timeline</h2>
-            <div class="space-y-12 border-l-2 border-indigo-500/30 ml-4">
-                <div class="relative pl-10" data-aos="fade-up">
+    <section id="experience" class="py-16 md:py-24 bg-slate-900/20 overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 md:px-6">
+            <h2 class="text-center text-3xl md:text-4xl font-bold mb-12 md:mb-16">Career Timeline</h2>
+            <div class="space-y-10 md:space-y-12 border-l-2 border-indigo-500/30 ml-4">
+                <div class="relative pl-8 md:pl-10" data-aos="fade-up">
                     <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-indigo-500 shadow-[0_0_15px_rgba(99,102,241,1)]"></div>
-                    <span class="text-indigo-400 font-mono text-sm uppercase tracking-wider">April 2025 — Present</span>
-                    <h3 class="text-2xl font-bold text-white mt-1">Software Engineer</h3>
-                    <p class="text-slate-400 italic">Hexeam Software Solutions LLP, Kozhikode</p>
-                    <ul class="mt-4 space-y-3 text-slate-400 leading-relaxed">
+                    <span class="text-indigo-400 font-mono text-xs md:text-sm uppercase tracking-wider">April 2025 — Present</span>
+                    <h3 class="text-xl md:text-2xl font-bold text-white mt-1">Software Engineer</h3>
+                    <p class="text-slate-400 italic text-sm md:text-base">Hexeam Software Solutions LLP, Kozhikode</p>
+                    <ul class="mt-4 space-y-3 text-slate-400 leading-relaxed text-sm md:text-base">
                         <li>• Architecting a comprehensive <span class="font-bold">School Management ERP</span> featuring modules for student lifecycle management, attendance tracking, and performance analytics.</li>
                         <li>• Developing and maintaining <span class="font-bold">E-commerce Applications</span>, including the design of robust RESTful APIs and dedicated Web Admin panels.</li>
                         <li>• Engineering independent <span class="font-bold">Seller Web Portals</span> to streamline multi-vendor inventory management and order processing workflows.</li>
@@ -118,12 +128,12 @@
                     </ul>
                 </div>
 
-                <div class="relative pl-10" data-aos="fade-up">
+                <div class="relative pl-8 md:pl-10" data-aos="fade-up">
                     <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-indigo-500 shadow-[0_0_15px_rgba(99,102,241,1)]"></div>
-                    <span class="text-indigo-400 font-mono text-sm uppercase tracking-wider">June 2023 — April 2025</span>
-                    <h3 class="text-2xl font-bold text-white mt-1">Software Engineer</h3>
-                    <p class="text-slate-400 italic">Infinite Open Source Solutions LLP, Kozhikode</p>
-                    <ul class="mt-4 space-y-3 text-slate-400 leading-relaxed">
+                    <span class="text-indigo-400 font-mono text-xs md:text-sm uppercase tracking-wider">June 2023 — April 2025</span>
+                    <h3 class="text-xl md:text-2xl font-bold text-white mt-1">Software Engineer</h3>
+                    <p class="text-slate-400 italic text-sm md:text-base">Infinite Open Source Solutions LLP, Kozhikode</p>
+                    <ul class="mt-4 space-y-3 text-slate-400 leading-relaxed text-sm md:text-base">
                         <li>• Spearheaded the development of <span class="font-bold">Desklog CRM</span> from scratch using Laravel 11 and Livewire, creating a modern, reactive interface.</li>
                         <li>• Engineered a specialized <span class="font-bold">MLM Client CRM</span> featuring automated Quotation Generation, lead tracking, and dynamic PDF reporting.</li>
                         <li>• Managed full-stack development of <span class="font-bold">MLM projects</span>, integrating OpenCart with custom Laravel logic for complex commission structures.</li>
@@ -132,12 +142,12 @@
                     </ul>
                 </div>
 
-                <div class="relative pl-10" data-aos="fade-up">
+                <div class="relative pl-8 md:pl-10" data-aos="fade-up">
                     <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-slate-700"></div>
-                    <span class="text-slate-500 font-mono text-sm uppercase tracking-wider">2018 — 2022</span>
-                    <h3 class="text-2xl font-bold text-slate-200 mt-1">B.Tech in Computer Science</h3>
-                    <p class="text-slate-400 italic">KTU University</p>
-                    <p class="mt-2 text-slate-500 text-sm">
+                    <span class="text-slate-500 font-mono text-xs md:text-sm uppercase tracking-wider">2018 — 2022</span>
+                    <h3 class="text-xl md:text-2xl font-bold text-slate-200 mt-1">B.Tech in Computer Science</h3>
+                    <p class="text-slate-400 italic text-sm md:text-base">KTU University</p>
+                    <p class="mt-2 text-slate-500 text-xs md:text-sm">
                         Key Project: Developed a Department Management System using Django and PostgreSQL to manage student data and analyze performance through Machine Learning.
                     </p>
                 </div>
@@ -145,40 +155,40 @@
         </div>
     </section>
 
-    <section id="osm" class="py-24 px-6 overflow-hidden">
-        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+    <section id="osm" class="py-16 md:py-24 px-4 md:px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 md:gap-12 items-center">
             <div data-aos="zoom-in-right" class="relative">
                 <div class="aspect-video rounded-3xl overflow-hidden glass border-2 border-indigo-500/20">
-                    <img src="https://www.openstreetmap.org/assets/osm_logo-4b074077c29e100f40ee64f5177886e36b570d4cc3ab10c7b263003d09642e3f.svg" class="w-full h-full object-cover opacity-40 grayscale hover:grayscale-0 transition duration-700">
+                    <img src="https://www.openstreetmap.org/assets/osm_logo-4b074077c29e100f40ee64f5177886e36b570d4cc3ab10c7b263003d09642e3f.svg" class="w-full h-full object-cover opacity-40 grayscale hover:grayscale-0 transition duration-700" alt="OpenStreetMap">
                     <div class="absolute inset-0 flex items-center justify-center">
-                        <a href="https://wiki.openstreetmap.org/wiki/User:VIPINDAS_K" target="_blank" class="bg-indigo-600 px-6 py-3 rounded-full font-bold shadow-xl hover:scale-105 transition">View My Map Contribs</a>
+                        <a href="https://wiki.openstreetmap.org/wiki/User:VIPINDAS_K" target="_blank" class="bg-indigo-600 px-4 md:px-6 py-2 md:py-3 rounded-full font-bold shadow-xl hover:scale-105 transition text-sm md:text-base">View My Map Contribs</a>
                     </div>
                 </div>
             </div>
             <div data-aos="fade-left">
-                <h2 class="text-4xl font-bold mb-6 italic text-indigo-400 underline decoration-indigo-800">Community Impact</h2>
-                <div class="space-y-8">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 italic text-indigo-400 underline decoration-indigo-800">Community Impact</h2>
+                <div class="space-y-6 md:space-y-8">
                     <div>
-                        <h4 class="text-xl font-bold flex items-center gap-3"><i class="fas fa-map-marked-alt text-indigo-500"></i> OpenStreetMap (OSM)</h4>
-                        <p class="text-slate-400 mt-2">Actively conducting workshops, performing Overpass Turbo queries, and supporting mapping projects for the global community.</p>
+                        <h4 class="text-lg md:text-xl font-bold flex items-center gap-3"><i class="fas fa-map-marked-alt text-indigo-500"></i> OpenStreetMap (OSM)</h4>
+                        <p class="text-slate-400 mt-2 text-sm md:text-base">Actively conducting workshops, performing Overpass Turbo queries, and supporting mapping projects for the global community.</p>
                     </div>
                     <div>
-                        <h4 class="text-xl font-bold flex items-center gap-3"><i class="fas fa-heartbeat text-red-500"></i> NSS Leadership</h4>
-                        <p class="text-slate-400 mt-2">Managed NSS activities, leading medical camps for people with disabilities and coordinating volunteer teams across universities.</p>
+                        <h4 class="text-lg md:text-xl font-bold flex items-center gap-3"><i class="fas fa-heartbeat text-red-500"></i> NSS Leadership</h4>
+                        <p class="text-slate-400 mt-2 text-sm md:text-base">Managed NSS activities, leading medical camps for people with disabilities and coordinating volunteer teams across universities.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="py-20 bg-black text-center border-t border-white/5">
-        <h2 class="text-3xl font-black mb-10 tracking-widest uppercase">Let's Build Something Great</h2>
-        <div class="flex justify-center gap-10 mb-12 text-3xl">
+    <footer class="py-16 md:py-20 bg-black text-center border-t border-white/5 overflow-hidden">
+        <h2 class="text-2xl md:text-3xl font-black mb-8 md:mb-10 tracking-widest uppercase px-4">Let's Build Something Great</h2>
+        <div class="flex justify-center gap-8 md:gap-10 mb-10 md:mb-12 text-2xl md:text-3xl">
             <a href="https://www.linkedin.com/in/vipindas-k-4686ba184" target="_blank" class="text-slate-500 hover:text-white transition"><i class="fab fa-linkedin"></i></a>
             <a href="mailto:vipindas3927@gmail.com" class="text-slate-500 hover:text-white transition"><i class="fas fa-envelope"></i></a>
             <a href="https://wiki.openstreetmap.org/wiki/User:VIPINDAS_K" target="_blank" class="text-slate-500 hover:text-white transition"><i class="fas fa-globe-asia"></i></a>
         </div>
-        <p class="text-slate-600 font-mono text-sm">&copy; 2026 Vipindas K. | Crafted for Performance.</p>
+        <p class="text-slate-600 font-mono text-xs md:text-sm px-4">&copy; 2026 Vipindas K. | Crafted for Performance.</p>
     </footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
